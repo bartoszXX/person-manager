@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <changeSet id="2025-07-21-insert-roles" author="bartosz">
+        <insert tableName="role">
+            <column name="name" value="ADMIN"/>
+        </insert>
+        <insert tableName="role">
+            <column name="name" value="EMPLOYEE"/>
+        </insert>
+        <insert tableName="role">
+            <column name="name" value="IMPORTER"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="2025-07-21-insert-users" author="bartosz">
+        <insert tableName="app_user">
+            <column name="username" value="admin"/>
+            <column name="password" value="$2a$10$CqvMYjVJmVYss.spxL4owO9ZE2KbvSC7u8ubVGtn7Z.OHYxME1gKq"/> <!-- admin -->
+            <column name="failed_login_attempts" valueNumeric="0"/>
+            <column name="last_failed_login" valueDate="1970-01-01T00:00:00"/>
+            <column name="account_locked_until" valueDate="1970-01-01T00:00:00"/>
+        </insert>
+
+        <insert tableName="app_user">
+            <column name="username" value="employee"/>
+            <column name="password" value="$2a$10$n7VreyUMS1Tr6IGuZKsj7e9nWDnThytqbHF0dufSswKa5axK1rSwK"/> <!-- employee -->
+            <column name="failed_login_attempts" valueNumeric="0"/>
+            <column name="last_failed_login" valueDate="1970-01-01T00:00:00"/>
+            <column name="account_locked_until" valueDate="1970-01-01T00:00:00"/>
+        </insert>
+
+        <insert tableName="app_user">
+            <column name="username" value="importer"/>
+            <column name="password" value="$2a$10$MirHz7ilGbkGTodrn31xr.BKz8gs3uAD79ghBqrdWz2Htt2Am3PES"/> <!-- importer -->
+            <column name="failed_login_attempts" valueNumeric="0"/>
+            <column name="last_failed_login" valueDate="1970-01-01T00:00:00"/>
+            <column name="account_locked_until" valueDate="1970-01-01T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="2025-07-21-assign-roles" author="bartosz">
+        <insert tableName="app_user_role">
+            <column name="app_user_id" valueComputed="(SELECT id FROM app_user WHERE username = 'admin')"/>
+            <column name="role_id" valueComputed="(SELECT id FROM role WHERE name = 'ADMIN')"/>
+        </insert>
+        <insert tableName="app_user_role">
+            <column name="app_user_id" valueComputed="(SELECT id FROM app_user WHERE username = 'employee')"/>
+            <column name="role_id" valueComputed="(SELECT id FROM role WHERE name = 'EMPLOYEE')"/>
+        </insert>
+        <insert tableName="app_user_role">
+            <column name="app_user_id" valueComputed="(SELECT id FROM app_user WHERE username = 'importer')"/>
+            <column name="role_id" valueComputed="(SELECT id FROM role WHERE name = 'IMPORTER')"/>
+        </insert>
+    </changeSet>
+
+
+    <changeSet id="2025-07-21-insert-people" author="bartosz">
+        <insert tableName="person">
+            <column name="dtype" value="Employee"/>
+            <column name="type" value="employee"/>
+            <column name="first_name" value="Anna"/>
+            <column name="last_name" value="Nowak"/>
+            <column name="pesel" value="90010112344"/>
+            <column name="birthdate" valueDate="1990-01-01"/>
+            <column name="gender" value="FEMALE"/>
+            <column name="height" valueNumeric="165"/>
+            <column name="weight" valueNumeric="60"/>
+            <column name="email" value="anna.nowak@company.pl"/>
+            <column name="version" valueNumeric="0"/>
+            <column name="employment_start_date" valueDate="2021-04-01"/>
+        </insert>
+
+        <insert tableName="person">
+            <column name="dtype" value="Employee"/>
+            <column name="type" value="employee"/>
+            <column name="first_name" value="Jan"/>
+            <column name="last_name" value="Kowalski"/>
+            <column name="pesel" value="85051234567"/>
+            <column name="birthdate" valueDate="1985-05-12"/>
+            <column name="gender" value="MALE"/>
+            <column name="height" valueNumeric="180"/>
+            <column name="weight" valueNumeric="82"/>
+            <column name="email" value="jan.kowalski@company.pl"/>
+            <column name="version" valueNumeric="0"/>
+            <column name="employment_start_date" valueDate="2020-09-15"/>
+        </insert>
+
+        <insert tableName="person">
+            <column name="dtype" value="Retiree"/>
+            <column name="type" value="retiree"/>
+            <column name="first_name" value="Maciek312"/>
+            <column name="last_name" value="Kowalski"/>
+            <column name="pesel" value="02510112367"/>
+            <column name="birthdate" valueDate="2102-11-01"/>
+            <column name="gender" value="FEMALE"/>
+            <column name="height" valueNumeric="180"/>
+            <column name="weight" valueNumeric="75"/>
+            <column name="email" value="jan.kowalski@student.pl"/>
+            <column name="version" valueNumeric="0"/>
+            <column name="pension" valueNumeric="1210.00"/>
+            <column name="years_worked" valueNumeric="47"/>
+        </insert>
+
+        <insert tableName="person">
+            <column name="dtype" value="Student"/>
+            <column name="type" value="student"/>
+            <column name="first_name" value="Zofia"/>
+            <column name="last_name" value="Malinowska"/>
+            <column name="pesel" value="02030512345"/>
+            <column name="birthdate" valueDate="2002-03-05"/>
+            <column name="gender" value="FEMALE"/>
+            <column name="height" valueNumeric="170"/>
+            <column name="weight" valueNumeric="58"/>
+            <column name="email" value="zofia.malinowska@student.pl"/>
+            <column name="version" valueNumeric="0"/>
+            <column name="university_name" value="Politechnika Warszawska"/>
+            <column name="year_of_study" valueNumeric="3"/>
+            <column name="field_of_study" value="Informatyka"/>
+            <column name="scholarship" valueNumeric="1200.0"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="2025-07-21-insert-positions" author="bartosz">
+        <insert tableName="position">
+            <column name="position" value="Software Engineer"/>
+            <column name="salary" valueNumeric="8500.0"/>
+            <column name="employee_id" valueNumeric="1"/>
+            <column name="from_date" valueDate="2025-01-01"/>
+            <column name="to_date" valueDate="2026-12-31"/>
+        </insert>
+
+        <insert tableName="position">
+            <column name="position" value="Team Leader"/>
+            <column name="salary" valueNumeric="9500.0"/>
+            <column name="employee_id" valueNumeric="2"/>
+            <column name="from_date" valueDate="2023-06-01"/>
+            <column name="to_date" valueDate="2027-06-01"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

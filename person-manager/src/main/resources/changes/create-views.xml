@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <changeSet id="2025-07-21-create-or-replace-view-employee" author="bartosz">
+        <sql>
+            CREATE OR REPLACE VIEW employeeview AS
+            SELECT
+                p.id,
+                p.type,
+                p.first_name,
+                p.last_name,
+                p.pesel,
+                p.birthdate,
+                p.gender,
+                p.height,
+                p.weight,
+                p.email,
+                p.version,
+                p.employment_start_date,
+                (
+                    SELECT TOP 1 pos.position
+                    FROM position pos
+                    WHERE pos.employee_id = p.id
+                      AND (pos.from_date &lt;= CURRENT_DATE OR pos.from_date IS NULL)
+                      AND (pos.to_date IS NULL OR pos.to_date &gt;= CURRENT_DATE)
+                    ORDER BY pos.from_date DESC
+                ) AS current_position,
+                (
+                    SELECT TOP 1 pos.salary
+                    FROM position pos
+                    WHERE pos.employee_id = p.id
+                      AND (pos.from_date &lt;= CURRENT_DATE OR pos.from_date IS NULL)
+                      AND (pos.to_date IS NULL OR pos.to_date &gt;= CURRENT_DATE)
+                    ORDER BY pos.from_date DESC
+                ) AS current_salary,
+                (
+                    SELECT COUNT(*)
+                    FROM position pos2
+                    WHERE pos2.employee_id = p.id
+                ) AS positions_count
+            FROM person p
+            WHERE p.dtype = 'Employee';
+        </sql>
+    </changeSet>
+
+    <changeSet id="2025-07-21-create-or-replace-view-student" author="bartosz">
+        <sql>
+            CREATE OR REPLACE VIEW studentview AS
+            SELECT
+                p.id,
+                p.type,
+                p.first_name,
+                p.last_name,
+                p.pesel,
+                p.birthdate,
+                p.gender,
+                p.height,
+                p.weight,
+                p.email,
+                p.version,
+                p.university_name,
+                p.year_of_study,
+                p.field_of_study,
+                p.scholarship
+            FROM person p
+            WHERE p.dtype = 'Student';
+        </sql>
+    </changeSet>
+
+    <changeSet id="2025-07-21-create-or-replace-view-retiree" author="bartosz">
+        <sql>
+            CREATE OR REPLACE VIEW retireeview AS
+            SELECT
+                p.id,
+                p.type,
+                p.first_name,
+                p.last_name,
+                p.pesel,
+                p.birthdate,
+                p.gender,
+                p.height,
+                p.weight,
+                p.email,
+                p.version,
+                p.pension,
+                p.years_worked
+            FROM person p
+            WHERE p.dtype = 'Retiree';
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
